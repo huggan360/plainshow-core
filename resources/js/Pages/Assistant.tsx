@@ -218,7 +218,7 @@ export default function Assistant({ ask }: { ask: string }) {
 
                 {sent && <div key={sent.id} className="assistant__said"><span>{sent.text}</span></div>}
 
-                <form ref={prompt} className="assistant__prompt" onSubmit={submit}>
+                <form ref={prompt} className="assistant__prompt ps-glass" onSubmit={submit}>
                     <div className="assistant__prompt-ring">
                         <textarea ref={field} className="assistant__field" rows={1} value={text} autoFocus maxLength={500}
                             placeholder={started ? t('Something else?') : t('Tell PlainShow what to do…')} aria-label={t('What should we do?')}

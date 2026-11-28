@@ -56,7 +56,7 @@ export default function Design(props: Props) {
         setView(next);
         window.history.replaceState(null, '', next === 'dashboard' ? window.location.pathname : `#${next}`);
     };
-    const back = <div className="studio-toolbar"><Button size="sm" variant="ghost" icon="bx-arrow-back" onClick={() => choose('dashboard')}>{t('Dashboard')}</Button></div>;
+    const back = <div className="studio-toolbar ps-glass"><Button size="sm" variant="ghost" icon="bx-arrow-back" onClick={() => choose('dashboard')}>{t('Dashboard')}</Button></div>;
     return (
         <AppShell title={t('Design')} wide heading={false}>
             {view === 'tokens' ? <>{back}<Tokens /></>
@@ -165,7 +165,7 @@ function Studio({ layout, phone, phoneCustom, catalogue, customised, roles, onTh
 
     return (
         <div className="studio">
-            <div className="studio-toolbar">
+            <div className="studio-toolbar ps-glass">
                 {!narrow && (
                     <div className="studio-modes" role="tablist" aria-label={t('Layout')}>
                         <button type="button" role="tab" aria-selected={shown === 'desktop'} className={shown === 'desktop' ? 'is-active' : undefined} onClick={() => setMode('desktop')}><i className="bx bx-desktop" aria-hidden="true" /><span>{t('Desktop')}</span></button>

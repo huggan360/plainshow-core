@@ -81,7 +81,7 @@ function RoleMatrix({ extensions, roles }: Props) {
                     {!selected.protected && <Button size="sm" variant="ghost" icon="bx-trash" onClick={() => { if (window.confirm(t('Delete {name}?', { name: selected.name }))) router.delete(`/admin/permissions/roles/${selected.key}`, { preserveScroll: true }); }}>{t('Delete')}</Button>}
                 </div>
             </Frame>}
-            <div className={`perm-bar${dirty ? ' is-dirty' : ''}`}>
+            <div className={`perm-bar ps-glass${dirty ? ' is-dirty' : ''}`}>
                 <span className="ps-small ps-muted">{dirty ? t('Unsaved changes') : t('Admins always have everything.')}</span>
                 <span className="perm-bar__spacer" />
                 {dirty && <Button size="sm" variant="ghost" icon="bx-reset" onClick={() => setState(initial)}>{t('Undo')}</Button>}

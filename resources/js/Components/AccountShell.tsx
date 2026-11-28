@@ -34,7 +34,7 @@ export default function AccountShell({ section, title, actions, children }: { se
                     {actions && <div className="account-hero__actions">{actions}</div>}
                 </div>
             </section>
-            <nav className="account-tabs" aria-label={t('Account sections')}>
+            <nav className="account-tabs ps-glass" aria-label={t('Account sections')}>
                 {tabs.map((tab) => (
                     <Link key={tab.id} href={tab.href} preserveScroll={tab.id !== 'groups'} className={`account-tabs__item${section === tab.id ? ' is-active' : ''}`} aria-current={section === tab.id ? 'page' : undefined}>
                         <i className={`bx ${tab.icon}`} aria-hidden="true" />{tab.label}
