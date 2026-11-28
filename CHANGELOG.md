@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.22.0
+
+- Liquid glass: frames, bars, menus and buttons are clear glass with a light rim; in Chrome and Edge what is behind bends around their edges (kit 1.14).
+- The account tabs, the design studio's toolbar, the permissions bar and the Assistant's prompt are the same glass.
+
 ## v1.21.0
 
 - The line under the Assistant's dots tells what it is really doing, as it happens: reading your request, then each thing it does ("Getting the weather", "Adding it to your calendar"), and "Checking what was done" only when it checks. The dots form the matching icon.
