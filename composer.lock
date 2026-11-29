@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8a4c2a11ea779e4a3966f29e95d2ef75",
+    "content-hash": "2d0cbb38b71a6c1cc025a715df7e9977",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2862,16 +2862,16 @@
         },
         {
             "name": "plainshow/kit",
-            "version": "v1.14.0",
+            "version": "v1.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/huggan360/plainshow-kit.git",
-                "reference": "aa8b3aee33f3607e9140c7aee8072462bae2c76d"
+                "reference": "5d8da803b0430fdbec70c6a3e3881b0b21ca09c2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/huggan360/plainshow-kit/zipball/aa8b3aee33f3607e9140c7aee8072462bae2c76d",
-                "reference": "aa8b3aee33f3607e9140c7aee8072462bae2c76d",
+                "url": "https://api.github.com/repos/huggan360/plainshow-kit/zipball/5d8da803b0430fdbec70c6a3e3881b0b21ca09c2",
+                "reference": "5d8da803b0430fdbec70c6a3e3881b0b21ca09c2",
                 "shasum": ""
             },
             "require": {
@@ -2901,7 +2901,7 @@
                 "proprietary"
             ],
             "description": "PlainShow shared kit: single sign-on client, token checks, permissions and the UI assets used by every PlainShow app.",
-            "time": "2026-11-28T22:55:37+00:00"
+            "time": "2026-11-29T13:12:26+00:00"
         },
         {
             "name": "pragmarx/google2fa",
