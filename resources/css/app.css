@@ -203,6 +203,8 @@
 .react-grid-item { transition: all .2s ease; transition-property: left, top, width, height; }
 .react-grid-item.cssTransforms { transition-property: transform, width, height; }
 .react-grid-item.resizing { z-index: 4; transition: none; will-change: width, height; }
+/* While the sidebar moves (kit: data-ps-shell-moving), widgets follow the content exactly instead of easing after it. */
+:root[data-ps-shell-moving] .react-grid-layout, :root[data-ps-shell-moving] .react-grid-item { transition: none !important; }
 .react-grid-item.react-draggable-dragging { z-index: 5; transition: none; will-change: transform; }
 .react-grid-item.react-grid-placeholder { z-index: 2; border-radius: var(--ps-frame-radius); background: var(--ps-accent); opacity: .14; transition-duration: .1s; user-select: none; }
 .react-grid-item.react-grid-placeholder.placeholder-resizing { transition: none; }
