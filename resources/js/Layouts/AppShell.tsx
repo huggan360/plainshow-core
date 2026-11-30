@@ -47,7 +47,6 @@ function useOutside(open: boolean, close: () => void) {
 export default function AppShell({ title, children, wide, actions, description, heading = true, app }: { title: string; children: ReactNode; wide?: boolean; actions?: ReactNode; description?: ReactNode; heading?: boolean; app?: boolean }) {
     const { props, url } = usePage<SharedProps>();
     const user = props.auth.user!;
-    const [menuOpen, setMenuOpen] = useState(false);
     const [switcherOpen, setSwitcherOpen] = useState(false);
     const [accountOpen, setAccountOpen] = useState(false);
     const [theme, toggleTheme] = useTheme();
@@ -65,7 +64,8 @@ export default function AppShell({ title, children, wide, actions, description, 
         return () => window.clearTimeout(timer);
     }, [props.flash.error, props.flash.status]);
 
-    useEffect(() => { setMenuOpen(false); }, [url]);
+    // The drawer on phones is the kit's (js/shell.js); a new page closes it.
+    useEffect(() => { (window as { PlainShowShell?: { closeMenu?: () => void } }).PlainShowShell?.closeMenu?.(); }, [url]);
 
     const path = url.split('?')[0];
     const active = (prefix: string) => (prefix === '/' ? path === '/' : path.startsWith(prefix));
@@ -73,7 +73,7 @@ export default function AppShell({ title, children, wide, actions, description, 
     const inAdmin = path === '/administration' || path.startsWith('/admin/');
 
     return (
-        <div className={`ps-shell${menuOpen ? ' is-menu-open' : ''}${app ? ' ps-shell--app' : ''}`}>
+        <div className={`ps-shell${app ? ' ps-shell--app' : ''}`}>
             <Head title={title} />
             <aside className="ps-sidebar" aria-label={t('Main')}>
                 <div className="ps-sidebar__brand">
@@ -123,7 +123,7 @@ export default function AppShell({ title, children, wide, actions, description, 
 
             <div className="ps-main">
                 <header className="ps-topbar">
-                    <button type="button" className="ps-btn ps-btn--ghost ps-btn--icon ps-menu-toggle" aria-label={t('Open menu')} onClick={() => setMenuOpen(true)}><i className="bx bx-menu" /></button>
+                    <button type="button" className="ps-btn ps-btn--ghost ps-btn--icon ps-menu-toggle" data-ps-menu-toggle aria-expanded="false" aria-label={t('Open menu')}><i className="bx bx-menu" /></button>
                     <Link href="/" className="ps-brand shell-topbar-mark" aria-label={t('PlainShow')}><img className="ps-brand__mark" src={`/ui/brand/plainshow-icon.webp?v=${props.uiVersion}`} alt="" /></Link>
                     <span className="ps-topbar__spacer" />
                     <div className="ps-switcher" ref={switcherRef}>
