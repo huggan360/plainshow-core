@@ -122,4 +122,13 @@ Route::middleware([AuthenticateBearer::class.':core', 'throttle:120,1,api'])->gr
     Route::get('/weather/forecast', [App\Http\Controllers\WeatherController::class, 'forecast']);
     Route::get('/weather/radar', [App\Http\Controllers\WeatherController::class, 'radar']);
     Route::get('/weather/warnings', [App\Http\Controllers\WeatherController::class, 'warnings']);
+
+    // News for apps (PlainShow OS): the same stories, articles and choices as /news.
+    Route::middleware('can.do:core.dashboard.use')->group(function () {
+        Route::get('/news/preferences', fn (Request $request) => App\Support\News::preferences($request->user()));
+        Route::put('/news/preferences', [App\Http\Controllers\NewsController::class, 'savePreferences']);
+        Route::get('/news/stories', [App\Http\Controllers\NewsController::class, 'stories'])->middleware('throttle:60,1,news-stories');
+        Route::get('/news/article/{id}', [App\Http\Controllers\NewsController::class, 'article'])->where('id', '[a-f0-9]{16}')->middleware('throttle:60,1,news-article');
+        Route::get('/news/image/{key}', [App\Http\Controllers\NewsController::class, 'image'])->where('key', '[a-f0-9]{32}');
+    });
 });

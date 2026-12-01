@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.25.0
+
+- News for apps: `/api/core/v1/news/preferences`, `/news/stories`, `/news/article/{id}` and `/news/image/{key}` give PlainShow OS the same stories, articles and choices as the News page, with a sign-in token and the dashboard right.
+
 ## v1.24.1
 
 - The floating glass on phones bends what is behind it, and the service switcher is clear glass (kit 1.16.1).
